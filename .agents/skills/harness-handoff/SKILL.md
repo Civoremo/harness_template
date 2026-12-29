@@ -9,7 +9,7 @@ Read `harness.config.json`, `docs/handoffs.md`, and `docs/references/handoffs.md
 
 ## Sequence
 
-1. Confirm the project profile: `general` or `federal`.
+1. Confirm the project profile: `general` or `federal`, and `installMode`: `local` or `shared`.
 2. Hub writes `docs/specs/<feature>.md`.
 3. If a needed reference brief is stale, refresh `docs/references/` from the official source and update `reviewedOn`.
 4. Create worktrees with `./scripts/harness.sh worktree add <role>`.
@@ -27,3 +27,5 @@ Read `harness.config.json`, `docs/handoffs.md`, and `docs/references/handoffs.md
 - Gate report path
 
 Do not pass the entire repository or another harness's full transcript.
+
+If `installMode` is `local`, keep harness files untracked and commit only application changes.

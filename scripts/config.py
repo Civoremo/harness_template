@@ -56,6 +56,9 @@ def main() -> int:
     if cmd == "profile":
         print(cfg.get("profile", "general"))
         return 0
+    if cmd == "install-mode":
+        print(cfg.get("installMode", "local"))
+        return 0
     if cmd == "flag":
         flag = sys.argv[2]
         print("true" if profile_flags(cfg).get(flag) else "false")

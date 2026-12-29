@@ -1,5 +1,6 @@
 {
   "projectName": "new-project",
+  "installMode": "shared",
   "profile": "general",
   "profiles": {
     "general": {

@@ -1,0 +1,10 @@
+harness.config.json
+AGENTS.md
+CLAUDE.md
+.agents
+.claude
+.cursor
+scripts
+docker
+fixtures
+docs

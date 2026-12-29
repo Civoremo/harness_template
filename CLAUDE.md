@@ -1,6 +1,6 @@
 # Claude Code
 
-Read `AGENTS.md` and `harness.config.json` first. This project uses Claude Code as one harness among several.
+Read `AGENTS.md` and `harness.config.json` first. This project uses Claude Code as one harness among several. If `installMode` is `local`, do not commit or push harness files.
 
 ## Session types
 

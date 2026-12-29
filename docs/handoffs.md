@@ -1,6 +1,6 @@
 # Handoff contract
 
-Harnesses share files, not private memory. The active profile in `harness.config.json` decides which domain briefs a builder must load.
+Harnesses share files, not private memory. The active profile in `harness.config.json` decides which domain briefs a builder must load. `installMode` decides whether those harness files stay local or are committed.
 
 ## Required artifacts
 
@@ -16,6 +16,8 @@ Harnesses share files, not private memory. The active profile in `harness.config
 | Security | Security gate | `docs/compliance/SECURITY_REVIEW.md`, `docs/compliance/security-report.json` |
 
 Use the templates in `docs/templates/`. Keep standards detail in `docs/references/` rather than pasting full official manuals into each spec.
+
+In `local` install mode, specs, briefs, and gate reports stay on the machine. Only application commits leave the repo.
 
 ## Spec minimum
 

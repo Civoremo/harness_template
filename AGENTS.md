@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repository is a multi-harness template for any new project. Follow the harness role and the active profile.
+This repository is a multi-harness template for new and existing projects. Follow the harness role, the active profile, and `installMode`.
 
 ## Start here
 
@@ -25,8 +25,10 @@ This repository is a multi-harness template for any new project. Follow the harn
 - Pass paths, diffs, profile, and report summaries. Do not dump the whole repo.
 - If a gate fails, fix the responsible worktree, then re-run `./scripts/harness.sh gates`.
 - Do not treat automated scans as full Section 508 or NIST conformance.
+- If `installMode` is `local`, keep harness files untracked. Stage and commit only application files. Do not mention the harness in commit messages or pull requests.
 
 ## Out of scope for agents
 
 - Editing `.claude/settings.json`, `.claude/overlays/`, `.claude/hooks/`, or `docker/sec/`
 - Fetching the open internet from a builder worktree
+- Committing or pushing the local harness overlay when `installMode` is `local`

@@ -30,3 +30,33 @@ ensure_compliance_dir() {
 cfg() {
   python3 "$CONFIG_PY" "$@"
 }
+
+overlay_items() {
+  local line
+  while IFS= read -r line; do
+    [[ -n "$line" ]] && printf '%s\n' "$line"
+  done < "${ROOT}/scripts/overlay-paths.txt"
+}
+
+copy_overlay_into() {
+  local dest="$1"
+  local item
+  while IFS= read -r item; do
+    [[ -e "${ROOT}/${item}" ]] || continue
+    if [[ -d "${ROOT}/${item}" ]]; then
+      mkdir -p "${dest}/${item}"
+      rsync -a "${ROOT}/${item}/" "${dest}/${item}/"
+    elif [[ ! -e "${dest}/${item}" ]]; then
+      cp "${ROOT}/${item}" "${dest}/${item}"
+    fi
+  done < <(overlay_items)
+}
+
+git_exclude_file() {
+  local git_dir
+  git_dir="$(git -C "$ROOT" rev-parse --git-common-dir)"
+  if [[ "$git_dir" != /* ]]; then
+    git_dir="${ROOT}/${git_dir}"
+  fi
+  echo "${git_dir}/info/exclude"
+}

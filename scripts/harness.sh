@@ -15,6 +15,9 @@ Usage:
   ./scripts/harness.sh gates [a11y|security|all]
   ./scripts/harness.sh loop <role> "<task>"
   ./scripts/harness.sh config
+  ./scripts/harness.sh hide
+  ./scripts/harness.sh status
+  ./scripts/overlay.sh /path/to/existing-repo [--local|--shared]
 
 Roles are project-defined. Defaults: app, ui, api, auth, refactor.
 EOF
@@ -54,6 +57,56 @@ cmd_worktree_add() {
     git -C "$ROOT" worktree add -b "$branch" "$path"
   fi
   echo "created $path on $branch"
+  if [[ ! -f "${path}/harness.config.json" ]]; then
+    copy_overlay_into "$path"
+    echo "copied local harness overlay into $path"
+  fi
+}
+
+exclude_pattern_for() {
+  local item="$1"
+  if [[ -d "${ROOT}/${item}" ]]; then
+    echo "/${item}/"
+  else
+    echo "/${item}"
+  fi
+}
+
+cmd_hide() {
+  git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "not a git repository"
+  local exclude marker item pattern
+  exclude="$(git_exclude_file)"
+  marker="# Local harness overlay; keep remotes clean"
+  mkdir -p "$(dirname "$exclude")"
+  touch "$exclude"
+  if ! grep -Fq "Local harness overlay;" "$exclude"; then
+    {
+      echo
+      echo "$marker"
+    } >> "$exclude"
+  fi
+  while IFS= read -r item; do
+    pattern="$(exclude_pattern_for "$item")"
+    if ! grep -Fqx "$pattern" "$exclude"; then
+      echo "$pattern" >> "$exclude"
+    fi
+  done < <(overlay_items)
+  echo "hid harness overlay via $exclude"
+  echo "git add . will skip these paths"
+}
+
+cmd_status() {
+  echo "root: $ROOT"
+  echo "profile: $(cfg profile)"
+  echo "installMode: $(cfg install-mode)"
+  echo
+  git -C "$ROOT" status -sb
+  echo
+  echo "tracked harness paths:"
+  git -C "$ROOT" ls-files -- harness.config.json AGENTS.md CLAUDE.md .agents .claude .cursor scripts docker fixtures docs .github/workflows/gates.yml || true
+  echo
+  echo "git add . dry run:"
+  git -C "$ROOT" add -n . || true
 }
 
 cmd_worktree_list() {
@@ -134,6 +187,8 @@ main() {
     gates) cmd_gates "$@" ;;
     loop) cmd_loop "$@" ;;
     config) cfg dump ;;
+    hide) cmd_hide ;;
+    status) cmd_status ;;
     *) usage; exit 1 ;;
   esac
 }

@@ -12,3 +12,4 @@ alwaysApply: true
 - Do not edit `.claude/settings.json`, overlays, hooks, or Docker gate files.
 - Pass paths, diffs, and report summaries between tasks.
 - Run `./scripts/harness.sh gates` before treating a change as ready.
+- If `installMode` is `local`, do not stage harness files or mention the harness in commits.
