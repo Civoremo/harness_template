@@ -34,7 +34,7 @@ Claude Code should ask questions and explore ideas before any spec or implementa
 | `/spec-review <slug>` | You want a spec checked | Finds gaps. Does not implement. |
 | `/implement <slug> [role]` | The spec is approved | Builds from the spec in a worktree |
 | `/gates [a11y\|security\|all]` | Work is ready to check | Runs gates and summarizes reports |
-| `/status` | You want overlay and git state | Shows profile, local hide, and `git add .` dry run |
+| `/status` | You want overlay, git, and Claude login state | Shows profile, local hide, `git add .` dry run, Claude plan, and login method |
 
 ## Rules for every hub session
 

@@ -28,7 +28,7 @@ cd /path/to/existing-repo
 ./scripts/harness.sh gates
 ```
 
-`status` should show a clean app branch if only the overlay is local. Its dry run of `git add .` should list no harness files.
+`status` should show a clean app branch if only the overlay is local. Its dry run of `git add .` should list no harness files. It also shows the Claude Code login method, plan, and whether `ANTHROPIC_API_KEY` would switch billing to API usage.
 
 Worktrees do not contain untracked files by default. `./scripts/harness.sh worktree add <role>` copies the local overlay into the new worktree so builders still see skills and config.
 

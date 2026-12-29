@@ -116,6 +116,8 @@ cmd_status() {
   echo
   echo "git add . dry run:"
   git -C "$ROOT" add -n . || true
+  echo
+  python3 "${ROOT}/scripts/claude_status.py"
 }
 
 cmd_worktree_list() {
