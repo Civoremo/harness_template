@@ -1,6 +1,16 @@
 # Feature spec: <id>
 
+## Kind
+
+- `new` | `improve` | `refactor`
+
 ## Goal
+
+## Current behavior
+
+Describe what the app does today. For a new feature, write `none`.
+
+## Proposed behavior
 
 ## Profile
 
@@ -14,6 +24,10 @@
 - From `harness.config.json` or:
 
 ## Interfaces
+
+## Constraints
+
+- For `refactor`: preserve user-facing behavior unless this spec says otherwise.
 
 ## Acceptance checks
 

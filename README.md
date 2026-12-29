@@ -15,7 +15,7 @@ git clone git@github.com:Civoremo/harness_template.git
 ./harness_template/scripts/overlay.sh /path/to/existing-repo --local
 ```
 
-`--local` hides the overlay with `.git/info/exclude`. Contributors cloning the app repo will not see the harness. Commit and push only application files.
+`--local` hides the overlay with `.git/info/exclude`. Contributors cloning the app repo will not see the harness. `git add .` stages application files only. Commit and push only those files.
 
 Use `--shared` only if the team wants the harness committed.
 
@@ -42,7 +42,9 @@ Domain rules live in `docs/references/` and were reviewed on 2026-12-29 against 
 ## Quick start
 
 ```bash
-# Plan in the hub and write docs/specs/<feature>.md
+# In Claude Code: /explore add the first feature
+# Answer questions, then: /spec-new feature-01 Add the first feature
+# After the spec is approved: /implement feature-01 app
 
 ./scripts/harness.sh worktree add app
 ./scripts/harness.sh build app "Implement docs/specs/feature-01.md"
@@ -57,7 +59,7 @@ If Docker is available, gates prefer the compose files in `docker/`. Otherwise t
 ```text
 harness.config.json      Project profile, install mode, paths, and a11y targets
 .agents/skills/          Canonical skills
-.claude/                 Claude Code settings, agents, hooks, overlays
+.claude/                 Claude Code settings, commands, agents, hooks, overlays
 .cursor/rules/           Cursor rules
 docs/references/         Dated briefs for USWDS, 508, auth, federal constraints, handoffs
 docs/specs/              Feature specs
@@ -70,6 +72,8 @@ fixtures/a11y/           Sample page used when no app build is present
 
 ## Docs
 
+- [Claude Code commands](docs/claude-commands.md)
+- [Writing specs](docs/writing-specs.md)
 - [Adopting this template](docs/adopting.md)
 - [Local-only overlay](docs/local-only.md)
 - [Architecture](docs/architecture.md)

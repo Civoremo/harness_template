@@ -10,7 +10,8 @@ Harnesses share files, not private memory. The active profile in `harness.config
 | Standards refresh | Hub researcher | `docs/references/*.md` |
 | Research | Hub researcher | `docs/specs/<feature>-research.md` |
 | Architecture | Hub architect | `docs/ARCHITECTURE.md`, `docs/THREAT_MODEL.md` |
-| Feature spec | Hub orchestrator | `docs/specs/<feature>.md` |
+| Idea exploration | Hub orchestrator | Questions and options in the hub session; no spec file yet |
+| Feature spec | Hub orchestrator | `docs/specs/<feature>.md` for `new`, `improve`, or `refactor`, after questions are answered |
 | Implementation | Builder worktree | Commits on `feat/<role>` |
 | Accessibility | A11y gate | `docs/compliance/a11y-report.json` |
 | Security | Security gate | `docs/compliance/SECURITY_REVIEW.md`, `docs/compliance/security-report.json` |
@@ -23,6 +24,7 @@ In `local` install mode, specs, briefs, and gate reports stay on the machine. On
 
 A builder spec must name:
 
+- Kind: `new`, `improve`, or `refactor`
 - Feature id and goal
 - Target paths
 - Interfaces the builder may change

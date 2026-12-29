@@ -88,15 +88,27 @@ if [[ "$MODE" == "shared" ]]; then
   fi
 fi
 
-python3 - "$TARGET/harness.config.json" "$MODE" <<'PY'
+python3 - "$TARGET/harness.config.json" "$MODE" "$EXISTING_CONFIG" "$FORCE" <<'PY'
 import json, sys
 from pathlib import Path
+
 path = Path(sys.argv[1])
 mode = sys.argv[2]
+existing_path = sys.argv[3]
+force = sys.argv[4] == "1"
 cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+if existing_path and not force:
+    existing = json.loads(Path(existing_path).read_text(encoding="utf-8"))
+    for key in ("projectName", "profile", "paths", "a11y", "builders"):
+        if key in existing:
+            cfg[key] = existing[key]
+
 cfg["installMode"] = mode
 path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 print(f"set installMode={mode}")
+if existing_path:
+    Path(existing_path).unlink(missing_ok=True)
 PY
 
 chmod +x "$TARGET/scripts/harness.sh" "$TARGET/scripts/overlay.sh" "$TARGET/scripts/gates/"*.sh 2>/dev/null || true
@@ -106,6 +118,7 @@ if [[ "$MODE" == "local" ]]; then
   echo
   echo "Local overlay installed in $TARGET"
   echo "Harness files stay on this machine and are hidden from git status."
+  echo "git add . will stage application files only."
   echo "Commit and push only application files."
 else
   echo

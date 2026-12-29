@@ -73,6 +73,16 @@ The harness does not require Next.js, FastAPI, or a monorepo. Point `paths` at w
 ./scripts/harness.sh worktree add ui
 ```
 
+## Explore, then write a spec
+
+Start Claude Code and run `/explore <idea>`. Answer the questions, then write the spec. See [Claude Code commands](claude-commands.md) and [Writing specs](writing-specs.md).
+
+```bash
+./scripts/harness.sh spec new <slug> "summary"
+./scripts/harness.sh spec improve <slug> "summary"
+./scripts/harness.sh spec refactor <slug> "summary"
+```
+
 ## Run gates
 
 The a11y gate uses `a11y.targets`, then common build outputs, then `fixtures/a11y/index.html`.

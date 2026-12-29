@@ -14,7 +14,7 @@ Runs in the main checkout. Responsibilities:
 
 - Set or confirm the project profile
 - Refresh `docs/references/` from official sources when needed
-- Turn a request into a feature spec
+- Explore a new, improve, or refactor request, ask clarifying questions, then turn it into a feature spec
 - Write architecture and threat-model docs before builders start when the change needs them
 - Spawn or instruct builder worktrees
 - Route failed gate reports back to the owning builder

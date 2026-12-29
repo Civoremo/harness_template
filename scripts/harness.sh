@@ -17,6 +17,7 @@ Usage:
   ./scripts/harness.sh config
   ./scripts/harness.sh hide
   ./scripts/harness.sh status
+  ./scripts/harness.sh spec <new|improve|refactor> <slug> ["summary"]
   ./scripts/overlay.sh /path/to/existing-repo [--local|--shared]
 
 Roles are project-defined. Defaults: app, ui, api, auth, refactor.
@@ -93,6 +94,14 @@ cmd_hide() {
   done < <(overlay_items)
   echo "hid harness overlay via $exclude"
   echo "git add . will skip these paths"
+}
+
+cmd_spec() {
+  local kind="${1:-}"
+  local slug="${2:-}"
+  local summary="${3:-}"
+  [[ -n "$kind" && -n "$slug" ]] || die "usage: spec <new|improve|refactor> <slug> [summary]"
+  python3 "${ROOT}/scripts/spec.py" "$kind" "$slug" "$summary"
 }
 
 cmd_status() {
@@ -189,6 +198,7 @@ main() {
     config) cfg dump ;;
     hide) cmd_hide ;;
     status) cmd_status ;;
+    spec) cmd_spec "$@" ;;
     *) usage; exit 1 ;;
   esac
 }

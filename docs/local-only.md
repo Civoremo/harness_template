@@ -16,15 +16,19 @@ That copies the harness into the app repo and hides it with `.git/info/exclude`.
 
 Do not add the harness paths to the app `.gitignore`. A `.gitignore` change would show up on the remote.
 
+Because the overlay is excluded, `git add .` stages application files only. Use `git add -f` only if you intentionally want to track a harness file.
+
 ## Daily use
 
 ```bash
 cd /path/to/existing-repo
 ./scripts/harness.sh status
+# Then in Claude Code: /explore <idea>
+./scripts/harness.sh spec new <slug> "summary"
 ./scripts/harness.sh gates
 ```
 
-`status` should show a clean app branch if only the overlay is local.
+`status` should show a clean app branch if only the overlay is local. Its dry run of `git add .` should list no harness files.
 
 Worktrees do not contain untracked files by default. `./scripts/harness.sh worktree add <role>` copies the local overlay into the new worktree so builders still see skills and config.
 

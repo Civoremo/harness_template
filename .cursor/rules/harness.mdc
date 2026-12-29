@@ -6,7 +6,7 @@ alwaysApply: true
 # Harness rules
 
 - Follow `AGENTS.md`, `harness.config.json`, and `docs/handoffs.md`.
-- Hub work produces specs before implementation.
+- Hub work explores ideas and asks clarifying questions before writing a spec. Specs come before implementation. Use `./scripts/harness.sh spec` for new features, improvements, and refactors.
 - Builders stay inside the assigned worktree and target paths.
 - Load domain skills from the active profile and `docs/references/`.
 - Do not edit `.claude/settings.json`, overlays, hooks, or Docker gate files.
