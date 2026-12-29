@@ -22,10 +22,25 @@ def profile_flags(cfg: dict) -> dict:
     return (cfg.get("profiles") or {}).get(name, {})
 
 
-def discover_a11y_target(cfg: dict) -> Path:
+def is_http_url(value: str) -> bool:
+    return value.startswith("http://") or value.startswith("https://")
+
+
+def discover_a11y_target(cfg: dict) -> str:
     a11y = cfg.get("a11y") or {}
+    seen: set[str] = set()
+
+    for rel in a11y.get("targets") or []:
+        if not rel or rel in seen:
+            continue
+        seen.add(rel)
+        if is_http_url(rel):
+            return rel
+        path = (ROOT / rel).resolve()
+        if path.is_file():
+            return str(path)
+
     candidates: list[str] = []
-    candidates.extend(a11y.get("targets") or [])
     for rel in a11y.get("discover") or []:
         candidates.append(rel)
         for source in (cfg.get("paths") or {}).get("source") or []:
@@ -36,14 +51,13 @@ def discover_a11y_target(cfg: dict) -> Path:
     fallback = a11y.get("fallback") or "fixtures/a11y/index.html"
     candidates.append(fallback)
 
-    seen: set[str] = set()
     for rel in candidates:
         if not rel or rel in seen:
             continue
         seen.add(rel)
         path = (ROOT / rel).resolve()
         if path.is_file():
-            return path
+            return str(path)
     raise SystemExit("no accessibility target found; set a11y.targets in harness.config.json")
 
 

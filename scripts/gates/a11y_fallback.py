@@ -8,6 +8,8 @@ import sys
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 
 
 class A11yParser(HTMLParser):
@@ -69,15 +71,34 @@ class A11yParser(HTMLParser):
             self._title_text += data
 
 
+def is_http_url(value: str) -> bool:
+    return value.startswith("http://") or value.startswith("https://")
+
+
+def load_html(target: str) -> str:
+    if is_http_url(target):
+        request = Request(target, headers={"User-Agent": "harness-a11y-fallback"})
+        try:
+            with urlopen(request, timeout=10) as response:
+                charset = response.headers.get_content_charset() or "utf-8"
+                return response.read().decode(charset, errors="replace")
+        except (URLError, TimeoutError, ValueError) as exc:
+            raise SystemExit(f"could not open accessibility URL {target}: {exc}") from exc
+    path = Path(target)
+    if not path.is_file():
+        raise SystemExit(f"accessibility target not found: {target}")
+    return path.read_text(encoding="utf-8")
+
+
 def main() -> int:
     if len(sys.argv) != 3:
-        print("usage: a11y_fallback.py <html> <report.json>", file=sys.stderr)
+        print("usage: a11y_fallback.py <html-file-or-url> <report.json>", file=sys.stderr)
         return 2
 
-    html_path = Path(sys.argv[1])
+    target = sys.argv[1]
     report_path = Path(sys.argv[2])
     parser = A11yParser()
-    parser.feed(html_path.read_text(encoding="utf-8"))
+    parser.feed(load_html(target))
 
     unlabeled = parser.inputs_missing_label + sum(
         1 for input_id in parser.input_ids if input_id not in parser.labels_for
@@ -98,9 +119,15 @@ def main() -> int:
         if not ok
     ]
     passes = len(checks) - len(violations)
+    notes = (
+        "Fallback checks only. Run the Docker Playwright + axe-core gate for a fuller automated scan. "
+        "Manual Section 508 testing is still required."
+    )
+    if is_http_url(target):
+        notes += " URL fallback reads the initial HTML response and can miss client-rendered content."
     report = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "target": str(html_path),
+        "target": target,
         "standard": "WCAG 2.1 AA subset (fallback parser; not a full axe run)",
         "summary": {
             "violations": len(violations),
@@ -108,7 +135,7 @@ def main() -> int:
             "incomplete": 1,
         },
         "violations": violations,
-        "notes": "Fallback checks only. Run the Docker Playwright + axe-core gate for a fuller automated scan. Manual Section 508 testing is still required.",
+        "notes": notes,
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

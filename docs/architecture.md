@@ -27,7 +27,7 @@ Each builder receives one spec path, the active profile, and target directories 
 
 ### 3. Accessibility verification
 
-Runs Playwright plus axe-core when available, otherwise a local HTML fallback. Target discovery is config-driven so the gate works for static sites, SPAs, and server-rendered apps.
+Runs Playwright plus axe-core when available, otherwise a local HTML fallback. Target discovery is config-driven so the gate works for static sites, SPAs, and server-rendered apps. `a11y.targets` may name a built HTML file or a running `http://` or `https://` URL.
 
 Automated results are incomplete. Manual and assistive-technology checks still belong in the evidence trail when the project requires them.
 

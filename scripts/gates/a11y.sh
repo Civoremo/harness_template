@@ -12,23 +12,31 @@ if [[ "$(cfg a11y-enabled)" != "true" ]]; then
 fi
 
 REPORT="${COMPLIANCE_DIR}/a11y-report.json"
-TARGET_HTML="$(cfg a11y-target)"
+TARGET="$(cfg a11y-target)"
+
+is_http_url() {
+  [[ "$1" == http://* || "$1" == https://* ]]
+}
 
 run_docker() {
   have docker || return 1
+  # Compose currently has no network, so URL scans run locally.
+  if is_http_url "$TARGET"; then
+    return 1
+  fi
   docker compose -f "${ROOT}/docker/docker-compose.a11y.yml" run --rm a11y \
-    "$TARGET_HTML" \
+    "$TARGET" \
     "/work/docs/compliance/a11y-report.json"
 }
 
 run_local() {
   if have node && [[ -d "${ROOT}/docker/a11y/node_modules" ]]; then
-    node "${ROOT}/docker/a11y/scan.mjs" "$TARGET_HTML" "$REPORT"
+    node "${ROOT}/docker/a11y/scan.mjs" "$TARGET" "$REPORT"
     return
   fi
 
   if have python3; then
-    python3 "${ROOT}/scripts/gates/a11y_fallback.py" "$TARGET_HTML" "$REPORT"
+    python3 "${ROOT}/scripts/gates/a11y_fallback.py" "$TARGET" "$REPORT"
     return
   fi
 

@@ -29,7 +29,7 @@ Review the copied files, then commit them if the team wants the harness in the r
 2. Edit `harness.config.json`:
    - `profile`: `general` or `federal`
    - `paths.source`: the directories this project actually uses
-   - `a11y.targets`: built HTML files or leave discovery on
+   - `a11y.targets`: a built HTML file, a running `http://` or `https://` URL, or leave discovery on
 3. Put application code in `src/` or the paths you configured.
 
 ## Configure the project
@@ -45,7 +45,7 @@ Review the copied files, then commit them if the team wants the harness in the r
     "backend": []
   },
   "a11y": {
-    "targets": ["dist/index.html"]
+    "targets": ["http://localhost:3000"]
   }
 }
 ```
@@ -85,6 +85,6 @@ Start Claude Code and run `/explore <idea>`. Answer the questions, then write th
 
 ## Run gates
 
-The a11y gate uses `a11y.targets`, then common build outputs, then `fixtures/a11y/index.html`.
+The a11y gate uses `a11y.targets`, then common build outputs, then `fixtures/a11y/index.html`. A target may be a built HTML file or a running URL such as `http://localhost:3000`. If a configured URL cannot be opened, the gate fails and does not scan the fixture.
 
 The security gate walks the repository, checks lockfiles next to manifests, and writes reports under `docs/compliance/`.
