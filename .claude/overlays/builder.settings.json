@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(ssh *)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./docker/**)",
+      "Write(./docker/**)",
+      "Edit(./docs/compliance/**)",
+      "Write(./docs/compliance/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": []
+    }
+  }
+}

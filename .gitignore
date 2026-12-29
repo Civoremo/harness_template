@@ -1,0 +1,27 @@
+# Local harness state
+.claude/settings.local.json
+.claude/worktrees/
+.worktrees/
+**/.venv/
+**/node_modules/
+**/.next/
+**/dist/
+**/__pycache__/
+*.pyc
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Scratch gate outputs
+/.harness/
+/a11y-report.json
+/SECURITY_REVIEW.md
+/security-report.json
+docs/compliance/*.json
+docs/compliance/SECURITY_REVIEW.md
+!docs/compliance/.gitkeep
+
+# OS
+.DS_Store

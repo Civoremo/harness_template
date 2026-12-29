@@ -1,0 +1,14 @@
+---
+description: Multi-harness role limits and handoff rules
+alwaysApply: true
+---
+
+# Harness rules
+
+- Follow `AGENTS.md`, `harness.config.json`, and `docs/handoffs.md`.
+- Hub work produces specs before implementation.
+- Builders stay inside the assigned worktree and target paths.
+- Load domain skills from the active profile and `docs/references/`.
+- Do not edit `.claude/settings.json`, overlays, hooks, or Docker gate files.
+- Pass paths, diffs, and report summaries between tasks.
+- Run `./scripts/harness.sh gates` before treating a change as ready.

@@ -1,0 +1,11 @@
+---
+description: USWDS conventions when the federal profile or USWDS is enabled
+globs: **/*.html,**/*.tsx,**/*.jsx,**/*.css,**/*.scss
+alwaysApply: false
+---
+
+# USWDS
+
+- Check `harness.config.json`. Apply USWDS only when the profile enables it or the spec requires it.
+- Read `docs/references/uswds.md` for the current 3.14.0 brief.
+- Prefer official USWDS components, tokens, and Sass settings.

@@ -1,0 +1,13 @@
+---
+description: Auth and session hardening for login and API code
+globs: "**/auth/**,**/*auth*,**/session*/**,**/login*/**"
+alwaysApply: false
+---
+
+# Auth
+
+- Read `docs/references/auth-hardening.md`.
+- Use authorization code with PKCE S256. Validate tokens on the server.
+- Enforce authorization on every sensitive route.
+- Use Secure, HttpOnly, SameSite cookies. Do not store access tokens in localStorage.
+- Never commit secrets or disable TLS verification.

@@ -1,0 +1,13 @@
+services:
+  a11y:
+    build:
+      context: ..
+      dockerfile: docker/a11y/Dockerfile
+    working_dir: /work
+    volumes:
+      - ..:/work:ro
+      - ../docs/compliance:/work/docs/compliance
+    command:
+      - /work/fixtures/a11y/index.html
+      - /work/docs/compliance/a11y-report.json
+    network_mode: none

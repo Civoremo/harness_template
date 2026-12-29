@@ -1,0 +1,47 @@
+{
+  "projectName": "new-project",
+  "profile": "general",
+  "profiles": {
+    "general": {
+      "accessibility": true,
+      "authHardening": true,
+      "uswds": false,
+      "section508": false,
+      "federalConstraints": false
+    },
+    "federal": {
+      "accessibility": true,
+      "authHardening": true,
+      "uswds": true,
+      "section508": true,
+      "federalConstraints": true
+    }
+  },
+  "paths": {
+    "source": ["src", "app", "apps", "web", "frontend", "api", "server", "backend", "services"],
+    "frontend": [],
+    "backend": [],
+    "auth": ["**/auth/**", "**/*auth*", "**/session*/**", "**/login*/**"]
+  },
+  "a11y": {
+    "enabled": true,
+    "targets": [],
+    "discover": [
+      "dist/index.html",
+      "build/index.html",
+      "out/index.html",
+      "public/index.html",
+      "src/index.html",
+      "index.html"
+    ],
+    "fallback": "fixtures/a11y/index.html"
+  },
+  "builders": {
+    "defaultRole": "app",
+    "roles": ["app", "ui", "api", "auth", "refactor"]
+  },
+  "references": {
+    "directory": "docs/references",
+    "reviewedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intake form fixture</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; color: #1b1b1b; background: #fff; }
+      label { display: block; margin-top: 1rem; }
+      input, button { font: inherit; padding: 0.5rem; }
+      a { color: #005ea2; }
+    </style>
+  </head>
+  <body>
+    <a href="#main">Skip to main content</a>
+    <header>
+      <p>Harness template fixture</p>
+    </header>
+    <main id="main">
+      <h1>Program intake</h1>
+      <p>Use this page to verify the accessibility gate before an application build exists.</p>
+      <form action="#" method="post">
+        <label for="full-name">Full name</label>
+        <input id="full-name" name="full-name" autocomplete="name" required />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <button type="submit">Submit</button>
+      </form>
+    </main>
+  </body>
+</html>

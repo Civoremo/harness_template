@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Edit(./src/**)",
+      "Write(./src/**)",
+      "Edit(./app/**)",
+      "Write(./app/**)",
+      "Edit(./apps/**)",
+      "Write(./apps/**)",
+      "Edit(./web/**)",
+      "Write(./web/**)",
+      "Edit(./api/**)",
+      "Write(./api/**)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./docker/**)",
+      "Write(./docker/**)",
+      "WebSearch",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ],
+    "allow": [
+      "Write(./docs/compliance/**)",
+      "Edit(./docs/compliance/**)"
+    ]
+  }
+}

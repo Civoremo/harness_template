@@ -1,0 +1,12 @@
+---
+description: Accessibility and Section 508 expectations for UI changes
+globs: **/*.html,**/*.tsx,**/*.jsx,**/*.vue
+alwaysApply: false
+---
+
+# Accessibility and Section 508
+
+- Read `docs/references/section-508.md` when the federal profile is on.
+- Binding Section 508 baseline is WCAG 2.0 A/AA. USWDS work targets WCAG 2.1 AA.
+- Automated axe results are incomplete evidence. Check keyboard access and labels.
+- Do not claim full 508 conformance from a green automated scan.

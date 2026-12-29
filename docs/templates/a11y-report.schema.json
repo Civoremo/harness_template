@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Accessibility gate report",
+  "type": "object",
+  "required": ["generatedAt", "target", "standard", "violations", "summary"],
+  "properties": {
+    "generatedAt": { "type": "string" },
+    "target": { "type": "string" },
+    "standard": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": ["violations", "passes", "incomplete"],
+      "properties": {
+        "violations": { "type": "integer" },
+        "passes": { "type": "integer" },
+        "incomplete": { "type": "integer" }
+      }
+    },
+    "violations": { "type": "array" },
+    "notes": { "type": "string" }
+  }
+}

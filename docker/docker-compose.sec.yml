@@ -1,0 +1,16 @@
+services:
+  security:
+    build:
+      context: ..
+      dockerfile: docker/sec/Dockerfile
+    volumes:
+      - ..:/src:ro
+      - ../docs/compliance:/out
+    command:
+      - /src
+      - /out/security-report.json
+      - /out/SECURITY_REVIEW.md
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp

@@ -1,0 +1,70 @@
+{
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true,
+    "allow": [
+      "Read(./**)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(./scripts/harness.sh *)",
+      "WebFetch(domain:designsystem.digital.gov)",
+      "WebFetch(domain:section508.gov)",
+      "WebFetch(domain:www.section508.gov)",
+      "WebFetch(domain:access-board.gov)",
+      "WebFetch(domain:www.access-board.gov)",
+      "WebFetch(domain:nist.gov)",
+      "WebFetch(domain:www.nist.gov)",
+      "WebFetch(domain:csrc.nist.gov)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "WebFetch"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/overlays/**)",
+      "Edit(./.claude/hooks/**)",
+      "Edit(./docker/sec/**)",
+      "Write(./.claude/settings.json)",
+      "Write(./.claude/overlays/**)",
+      "Write(./.claude/hooks/**)",
+      "Write(./docker/sec/**)",
+      "Bash(curl *)",
+      "Bash(wget *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-policy.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": [
+        "designsystem.digital.gov",
+        "section508.gov",
+        "www.section508.gov",
+        "access-board.gov",
+        "www.access-board.gov",
+        "nist.gov",
+        "www.nist.gov",
+        "csrc.nist.gov",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org"
+      ]
+    }
+  }
+}
